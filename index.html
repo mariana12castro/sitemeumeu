@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta de Amor</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Corações caindo no fundo */
+  .falling-heart {
+    position: absolute;
+    color: red;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(-10vh);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  /* Carta gigante */
+  .envelope {
+    position: absolute;
+    width: 300px;
+    height: 200px;
+    background: #fff;
+    border: 3px solid #ccc;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    perspective: 1000px;
+  }
+
+  .flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #eee;
+    transform-origin: top;
+    transition: transform 1.2s;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  /* Coração gigante */
+  .big-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 120px;
+    color: red;
+    opacity: 0;
+    transition: all 1.5s ease;
+    text-align: center;
+  }
+
+  .big-heart.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  /* Texto */
+  .text {
+    font-size: 30px;
+    color: white;
+    margin-top: 20px;
+    text-shadow: 0 0 10px red;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+</div>
+
+<div class="big-heart" id="bigHeart">
+  ❤️
+  <div class="text">Eu Te Amo Xonongo ❤️</div>
+</div>
+
+<script>
+  const envelope = document.getElementById("envelope");
+  const bigHeart = document.getElementById("bigHeart");
+
+  envelope.addEventListener("click", () => {
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+      bigHeart.classList.add("show");
+    }, 800);
+  });
+
+  // Criar corações caindo
+  function createFallingHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("falling-heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(createFallingHeart, 200);
+</script>
+
+</body>
+</html>
